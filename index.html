@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Vitrine demonstrativa de uma loja fictícia de roupas, feita com HTML, CSS e JavaScript puros.">
+  <title>Veste Bem — Loja demonstrativa</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#catalogo">Pular para o catálogo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Veste Bem — início">
+        <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="42" height="42" rx="12"></rect>
+          <path d="M15 14l9 20 9-20h-6l-3 8-3-8z"></path>
+        </svg>
+        <span>Veste Bem</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#sobre">Sobre a demo</a></li>
+          <li><a href="#carrinho">Carrinho</a></li>
+        </ul>
+      </nav>
+
+      <a class="cart-link" href="#carrinho" aria-label="Ir para o carrinho">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"></path>
+          <circle cx="10" cy="20" r="1.6"></circle>
+          <circle cx="17" cy="20" r="1.6"></circle>
+        </svg>
+        <span>Carrinho</span>
+        <span class="cart-count" id="cart-count" aria-live="polite" aria-label="0 itens no carrinho">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Exemplo de portfólio</p>
+          <h1 id="hero-title">Roupas fictícias, experiência de compra de verdade.</h1>
+          <p class="hero-text">
+            Explore o catálogo, filtre por categoria e tamanho, ordene por preço
+            e monte um carrinho demonstrativo em poucos cliques.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#catalogo">Ver catálogo</a>
+            <a class="button button-secondary" href="#sobre">Como funciona</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="shape shape-circle"></div>
+          <div class="shape shape-arch"></div>
+          <svg class="hero-garment" viewBox="0 0 220 220" focusable="false">
+            <path d="M72 38 34 66l24 34 18-12v94h68V88l18 12 24-34-38-28a38 38 0 0 1-76 0Z"></path>
+            <path class="garment-detail" d="M76 146h68M76 162h68"></path>
+          </svg>
+          <div class="hero-tag">Nova coleção fictícia</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <p class="demo-notice" role="note">
+        <strong>Aviso demonstrativo:</strong> esta é uma vitrine fictícia criada para portfólio.
+        Produtos, preços e estoque não são reais e nenhuma compra é concluída neste site.
+      </p>
+    </div>
+
+    <section class="catalog-section container" id="catalogo" aria-labelledby="catalog-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="catalog-title">Escolha suas peças</h2>
+        </div>
+        <p id="results-summary" aria-live="polite">Carregando produtos…</p>
+      </div>
+
+      <form class="toolbar" id="filters" aria-label="Buscar e filtrar produtos">
+        <div class="field field-search">
+          <label for="search">Buscar produto</label>
+          <input
+            id="search"
+            name="search"
+            type="search"
+            placeholder="Ex.: camiseta, vestido, moletom"
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="field">
+          <label for="category">Categoria</label>
+          <select id="category" name="category">
+            <option value="todas">Todas</option>
+            <option value="camisetas">Camisetas</option>
+            <option value="calcas">Calças</option>
+            <option value="vestidos">Vestidos</option>
+            <option value="moletons">Moletons</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="size">Tamanho</label>
+          <select id="size" name="size">
+            <option value="todos">Todos</option>
+            <option value="P">P</option>
+            <option value="M">M</option>
+            <option value="G">G</option>
+            <option value="GG">GG</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sort">Ordenar por</label>
+          <select id="sort" name="sort">
+            <option value="destaque">Destaques</option>
+            <option value="menor-preco">Menor preço</option>
+            <option value="maior-preco">Maior preço</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </div>
+
+        <button class="button button-ghost clear-button" type="button" id="clear-filters">
+          Limpar filtros
+        </button>
+      </form>
+
+      <div class="product-grid" id="product-grid"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="27" cy="27" r="17"></circle>
+          <path d="m40 40 14 14M21 27h12"></path>
+        </svg>
+        <h3>Nenhuma peça encontrada</h3>
+        <p>Tente outra busca ou limpe os filtros para ver todo o catálogo.</p>
+        <button class="button button-primary" type="button" id="empty-clear">Limpar filtros</button>
+      </div>
+
+      <noscript>
+        <p class="noscript-message">
+          Para buscar, filtrar e usar o carrinho demonstrativo, ative o JavaScript no navegador.
+        </p>
+      </noscript>
+    </section>
+
+    <section class="cart-section" id="carrinho" aria-labelledby="cart-title">
+      <div class="container cart-grid">
+        <div>
+          <p class="eyebrow">Carrinho demonstrativo</p>
+          <h2 id="cart-title">Seu pedido fictício</h2>
+          <p class="section-text">
+            Ajuste as quantidades, confira o total e gere uma mensagem de exemplo
+            para WhatsApp. O número usado é apenas um placeholder.
+          </p>
+          <div id="cart-items" class="cart-items" aria-live="polite"></div>
+        </div>
+
+        <aside class="cart-summary" aria-labelledby="summary-title">
+          <h3 id="summary-title">Resumo</h3>
+          <dl>
+            <div>
+              <dt>Itens</dt>
+              <dd id="summary-items">0</dd>
+            </div>
+            <div>
+              <dt>Subtotal</dt>
+              <dd id="summary-subtotal">R$ 0,00</dd>
+            </div>
+            <div class="summary-total">
+              <dt>Total demonstrativo</dt>
+              <dd id="summary-total">R$ 0,00</dd>
+            </div>
+          </dl>
+          <p class="summary-note">Frete e pagamento não são calculados nesta demonstração.</p>
+          <a
+            class="button button-whatsapp is-disabled"
+            id="whatsapp-link"
+            href="https://wa.me/5500000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled="true"
+          >
+            Enviar pedido pelo WhatsApp
+          </a>
+          <button class="button button-ghost button-full" type="button" id="clear-cart" disabled>
+            Esvaziar carrinho
+          </button>
+          <p class="placeholder-note">Número placeholder: 55 00000-0000</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about-section container" id="sobre" aria-labelledby="about-title">
+      <p class="eyebrow">Sobre a demo</p>
+      <h2 id="about-title">Feita só com HTML, CSS e JavaScript</h2>
+      <div class="feature-grid">
+        <article>
+          <span class="feature-number" aria-hidden="true">01</span>
+          <h3>Sem dependências</h3>
+          <p>Nenhuma biblioteca, fonte ou imagem externa. As peças são representadas por cores, formas e SVG inline.</p>
+        </article>
+        <article>
+          <span class="feature-number" aria-hidden="true">02</span>
+          <h3>Responsiva</h3>
+          <p>O layout se adapta de celulares a telas grandes, mantendo busca, filtros e carrinho fáceis de usar.</p>
+        </article>
+        <article>
+          <span class="feature-number" aria-hidden="true">03</span>
+          <h3>Acessível</h3>
+          <p>HTML semântico, rótulos nos campos, foco visível, textos alternativos e atualizações anunciadas para leitores de tela.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Veste Bem</strong> — loja fictícia para demonstração de portfólio.</p>
+      <p>Nenhum produto está realmente à venda.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
